@@ -1,0 +1,144 @@
+/* style.css - estilização para a calculadora */
+:root{
+  --bg-top: #6a0dad;        /* roxo vivo */
+  --bg-bottom: #0b0b0d;     /* quase preto */
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.08);
+  --accent: #b08cff;
+  --text: #eae6ff;
+  --muted: rgba(234,230,255,0.65);
+  --btn-shadow: 0 6px 18px rgba(11,11,13,0.6);
+  --glass-blur: 10px;
+  --radius: 14px;
+}
+
+/* Reset simples */
+*{box-sizing: border-box;margin:0;padding:0;font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif}
+html,body{height:100%;}
+
+/* Fundo com gradiente roxo -> preto */
+.fundo{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg, var(--bg-top) 0%, #35064a 40%, var(--bg-bottom) 100%);
+  background-attachment: fixed;
+  padding: 40px;
+}
+
+/* Container da calculadora */
+.calculadora{
+  width: 360px;
+  max-width:calc(100% - 40px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(10,8,20,0.6);
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--text);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+/* Pequena elevação ao passar o mouse */
+.calculadora:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(10,8,20,0.7);
+}
+
+/* Título e resultado */
+.calculadora h1{
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+#resultado{
+  min-height: 46px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding: 10px 14px;
+  font-size: 1.35rem;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.015));
+  border-radius: 10px;
+  margin-bottom: 14px;
+  color: var(--accent);
+  border: 1px solid rgba(176,140,255,0.08);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+  word-break: break-all;
+}
+
+/* Tabela contendo botões - remove espaçamento padrão */
+table{
+  width:100%;
+  border-collapse: separate;
+  border-spacing: 10px;
+  table-layout: fixed;
+}
+
+/* Ajustes das células para centralizar */
+td{vertical-align: middle;}
+
+/* Estilo base dos botões */
+.botao{
+  width:100%;
+  height:56px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  box-shadow: var(--btn-shadow);
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  outline: none;
+  user-select: none;
+}
+
+/* Diferencia botão "=" com cor de destaque */
+.botao[onclick*="calcular"], .botao[style*="height: 106px;"]{
+  background: linear-gradient(180deg, rgba(176,140,255,0.22), rgba(110,60,200,0.22));
+  color: #0b0b10;
+  font-weight: 700;
+}
+
+/* Botões de operação (ex: + - * /) com leve destaque */
+.botao[onclick*="insert('/')"],
+.botao[onclick*="insert('*')"],
+.botao[onclick*="insert('-')"],
+.botao[onclick*="insert('+')"]{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* C e backspace com tom levemente vermelho/rosa para destaque */
+.botao[onclick*="clean()"], .botao[onclick*="back()"]{
+  background: linear-gradient(180deg, rgba(255,90,120,0.07), rgba(180,60,90,0.04));
+}
+
+/* Efeito de pressionado */
+.botao:active{ transform: translateY(2px); box-shadow: 0 6px 12px rgba(0,0,0,0.5); }
+
+/* Hover suave */
+.botao:hover{ transform: translateY(-3px); }
+
+/* Responsividade: diminui tamanho em telas pequenas */
+@media (max-width:420px){
+  .calculadora{ width: 320px; padding:16px; }
+  .botao{ height:50px; font-size:1rem; border-radius:10px; }
+  #resultado{ font-size:1.15rem; padding:8px 10px; min-height:40px; }
+}
+
+/* Pequeno acabamento - texto explicativo (se quiser adicionar mais tarde) */
+.calculadora small{
+  display:block;
+  margin-top:12px;
+  color: var(--muted);
+  text-align:center;
+  font-size:0.82rem;
+}
